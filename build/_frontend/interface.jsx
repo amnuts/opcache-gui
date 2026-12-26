@@ -887,7 +887,7 @@ class CachedFile extends React.Component {
                         { this.props.last_modified && <><b>{this.props.txt('last modified')}: </b><span>{this.props.last_modified}, </span></> }
                         <b>{this.props.txt('last used')}: </b><span>{this.props.last_used}</span>
                     </span>
-                    { !this.props.timestamp && <span className="invalid file-metainfo"> - {this.props.txt('has been invalidated')}</span> }
+                    { this.props.timestamp === 0 && <span className="invalid file-metainfo"> - {this.props.txt('has been invalidated')}</span> }
                     { this.props.canInvalidate && <span>,&nbsp;<a className="file-metainfo"
                           href={'?invalidate=' + this.props.full_path} data-file={this.props.full_path}
                           onClick={this.handleInvalidate}>{this.props.txt('force file invalidation')}</a></span> }
